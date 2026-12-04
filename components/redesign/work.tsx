@@ -11,20 +11,36 @@ interface Project {
   title: string
   category: string
   description: string
-  image: string
+  image?: string
   tags: string[]
   year: string
   url?: string
   github?: string
 }
 
+// image: real screenshot in public/work/; rows without one show no hover preview
 const projects: Project[] = [
+  {
+    id: 7,
+    title: "E-commerce Order Bot",
+    category: "Automation / Telegram Bot",
+    description: "Telegram bot that pulls online-store orders, matches each item to a supplier catalog, places the order, checks payment slips and syncs tracking back to the store.",
+    tags: ["Python", "Telegram Bot", "Shopify API"],
+    year: "2026",
+  },
+  {
+    id: 8,
+    title: "LINE AI Stock Tracker",
+    category: "AI / LINE Bot",
+    description: "Staff report roasting and sales in plain LINE messages; AI turns them into structured rows in Google Sheets that feed a live Looker Studio stock dashboard.",
+    tags: ["LINE Messaging API", "AI", "Google Sheets"],
+    year: "2026",
+  },
   {
     id: 1,
     title: "Oligio AR",
     category: "Web AR / Campaign",
     description: "Web AR image-tracking experience with marker-based image tracking and lead generation for Oligio's marketing campaign.",
-    image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80",
     tags: ["Vite", "React", "Web AR"],
     year: "2026",
   },
@@ -33,7 +49,7 @@ const projects: Project[] = [
     title: "Oligio Dashboard",
     category: "Admin Panel",
     description: "Staff and superadmin panel for coupon registration, QR code verification, and redemption tracking across campaign locations.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    image: "/work/oligio-dashboard.png",
     tags: ["Next.js", "Supabase", "TypeScript"],
     year: "2026",
   },
@@ -42,7 +58,6 @@ const projects: Project[] = [
     title: "Oligio API",
     category: "REST API / Backend",
     description: "REST API backend powering the Oligio campaign platform — coupon lifecycle, verification logic, and PostgreSQL persistence.",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
     tags: ["Elysia", "Bun", "Drizzle ORM", "Supabase"],
     year: "2026",
   },
@@ -51,7 +66,6 @@ const projects: Project[] = [
     title: "pl Platform",
     category: "Service Platform",
     description: "Full-stack automotive service platform with LINE LIFF frontend and .NET Clean Architecture backend, deployed on Docker + Kubernetes.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
     tags: [".NET", "LINE LIFF", "Kubernetes"],
     year: "2025",
   },
@@ -60,7 +74,6 @@ const projects: Project[] = [
     title: "Miruway Shop",
     category: "E-Commerce",
     description: "E-commerce platform for game top-ups, streaming subscriptions, and premium IDs — built with a Mystic Luxury neon/gold aesthetic.",
-    image: "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?w=800&q=80",
     tags: ["Next.js 15", "Framer Motion", "Go Fiber"],
     year: "2025",
   },
@@ -69,10 +82,8 @@ const projects: Project[] = [
     title: "Coup Online",
     category: "Multiplayer Game",
     description: "Real-time online multiplayer card game with live game state, player rooms, and competitive gameplay.",
-    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&q=80",
     tags: ["Next.js 14", "Real-time", "TypeScript"],
     year: "2024",
-    url: "https://miruway-bordgame-coup.vercel.app",
     github: "https://github.com/Miruway-Official/Miruway-Bordgame-Coup",
   },
 ]
@@ -139,6 +150,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         </div>
 
         {/* Hover image preview */}
+        {project.image && (
         <motion.div
           className="overflow-hidden mt-4 md:mt-0 md:absolute md:right-[140px] md:top-1/2 md:-translate-y-1/2 pointer-events-none z-20"
           initial={false}
@@ -159,6 +171,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             />
           </div>
         </motion.div>
+        )}
       </a>
     </motion.div>
   )
@@ -179,7 +192,7 @@ export function WorkRedesign() {
           className="flex items-center gap-4 mb-16 md:mb-24"
         >
           <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">
-            02
+            03
           </span>
           <div className="separator flex-1" />
           <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">
