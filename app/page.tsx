@@ -6,6 +6,7 @@ import { NavbarRedesign } from "@/components/redesign/navbar"
 import { HeroRedesign } from "@/components/redesign/hero"
 import { LogoMarquee } from "@/components/redesign/logo-marquee"
 import { AboutRedesign } from "@/components/redesign/about"
+import { ServicesRedesign } from "@/components/redesign/services"
 import { WorkRedesign } from "@/components/redesign/work"
 import { OpenSourceRedesign } from "@/components/redesign/open-source"
 import { CurvedDivider } from "@/components/redesign/curved-divider"
@@ -41,6 +42,7 @@ export default function Home() {
           <HeroRedesign />
           <LogoMarquee />
           <AboutRedesign />
+          <ServicesRedesign />
           <WorkRedesign />
           <OpenSourceRedesign />
           <CurvedDivider />

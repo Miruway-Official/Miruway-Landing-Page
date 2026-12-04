@@ -36,6 +36,7 @@ export function NavbarRedesign() {
         <div className="hidden md:flex items-center gap-10 text-[0.825rem] text-muted-foreground">
           {[
             { label: "About", id: "about" },
+            { label: "Services", id: "services" },
             { label: "Work", id: "work" },
             { label: "Code", id: "open-source" },
             { label: "Contact", id: "contact" },
