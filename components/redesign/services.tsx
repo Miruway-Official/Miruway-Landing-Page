@@ -1,120 +1,256 @@
 "use client"
 
-import dynamic from "next/dynamic"
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll } from "framer-motion"
-import { useRef, type MouseEvent } from "react"
-
-const ServicesNetwork = dynamic(() => import("./services-network"), { ssr: false })
-const CardView = dynamic(() => import("./services-cards-3d").then((m) => m.CardView), { ssr: false })
-const CardsStage = dynamic(() => import("./services-cards-3d").then((m) => m.CardsStage), { ssr: false })
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion"
+import { useRef, type ReactNode } from "react"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
-const services = [
+type Demo = (props: { progress: MotionValue<number> }) => ReactNode
+
+/** Fades and lifts its children in as `progress` moves through [at, at + 0.12]. Scrolling back reverses it. */
+function Step({
+  progress,
+  at,
+  children,
+  className,
+  from = 10,
+}: {
+  progress: MotionValue<number>
+  at: number
+  children: ReactNode
+  className?: string
+  from?: number
+}) {
+  const opacity = useTransform(progress, [at, at + 0.12], [0, 1])
+  const y = useTransform(progress, [at, at + 0.12], [from, 0])
+  return (
+    <motion.div style={{ opacity, y }} className={className}>
+      {children}
+    </motion.div>
+  )
+}
+
+function Check() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-3.5 text-primary" fill="none" aria-hidden="true">
+      <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/* ---------- Automation: one order moving through three systems ---------- */
+
+const runLog = [
+  { time: "09:41:02", system: "Shopify", event: "New order #1042 · 2 items" },
+  { time: "09:41:03", system: "Telegram", event: "Sent to the team for approval" },
+  { time: "09:41:40", system: "LnwShop", event: "Order placed with supplier" },
+  { time: "09:58:15", system: "Shopify", event: "Tracking TH8812 synced, customer notified" },
+]
+
+const AutomationDemo: Demo = ({ progress }) => {
+  const fill = useTransform(progress, [0.1, 0.85], [0, 1])
+  return (
+    <div className="relative">
+      {/* Timeline rail that fills as the order moves */}
+      <div className="absolute left-[5px] top-2 bottom-2 w-px bg-border" />
+      <motion.div
+        style={{ scaleY: fill }}
+        className="absolute left-[5px] top-2 bottom-2 w-px bg-primary origin-top"
+      />
+      <ol className="space-y-5">
+        {runLog.map((row, i) => (
+          <Step key={row.time} progress={progress} at={0.1 + i * 0.18} from={6}>
+            <li className="relative pl-7">
+              <span className="absolute left-0 top-1.5 size-[11px] rounded-full border border-primary bg-background" />
+              <div className="flex items-baseline gap-3 text-[0.75rem] text-muted-foreground tabular-nums">
+                <span>{row.time}</span>
+                <span className="text-foreground/80">{row.system}</span>
+              </div>
+              <p className="text-[0.925rem] text-foreground mt-0.5">{row.event}</p>
+            </li>
+          </Step>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+/* ---------- AI: a payment slip read into structured fields ---------- */
+
+const fields = [
+  { key: "Bank", value: "KBank" },
+  { key: "Amount", value: "1,250.00 THB" },
+  { key: "Paid at", value: "05 Dec, 14:22" },
+  { key: "Ref", value: "015340142218" },
+]
+
+const AIDemo: Demo = ({ progress }) => {
+  // Scan line sweeps the slip, then fields arrive one by one
+  const scanY = useTransform(progress, [0.1, 0.45], ["0%", "100%"])
+  const scanOpacity = useTransform(progress, [0.1, 0.15, 0.42, 0.47], [0, 1, 1, 0])
+  return (
+    <div className="grid grid-cols-[minmax(0,104px)_minmax(0,1fr)] sm:grid-cols-[minmax(0,170px)_minmax(0,1fr)] gap-4 sm:gap-10 items-center">
+      {/* Slip */}
+      <div className="relative aspect-[4/5] rounded-md bg-[oklch(94%_0.01_290)] p-3 sm:p-4 overflow-hidden">
+        <div className="h-2 w-12 rounded-full bg-[oklch(60%_0.14_150)]" />
+        <div className="mt-4 space-y-2">
+          <div className="h-1.5 w-4/5 rounded-full bg-black/15" />
+          <div className="h-1.5 w-3/5 rounded-full bg-black/15" />
+        </div>
+        <div className="mt-4 sm:mt-5 text-[0.85rem] sm:text-[1.1rem] font-heading font-semibold text-[oklch(20%_0.02_290)] tabular-nums">
+          1,250.00
+        </div>
+        <div className="mt-4 space-y-2">
+          <div className="h-1.5 w-full rounded-full bg-black/10" />
+          <div className="h-1.5 w-2/3 rounded-full bg-black/10" />
+          <div className="h-1.5 w-3/4 rounded-full bg-black/10" />
+        </div>
+        <motion.div
+          style={{ top: scanY, opacity: scanOpacity }}
+          className="absolute inset-x-0 h-8 -translate-y-1/2 bg-gradient-to-b from-transparent via-primary/35 to-transparent"
+        />
+      </div>
+
+      {/* Extracted */}
+      <dl className="space-y-3">
+        {fields.map((f, i) => (
+          <Step key={f.key} progress={progress} at={0.3 + i * 0.1} from={6}>
+            <div className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+              <dt className="text-[0.75rem] text-muted-foreground">{f.key}</dt>
+              <dd className="text-[0.8rem] sm:text-[0.875rem] text-foreground tabular-nums text-right whitespace-nowrap">{f.value}</dd>
+            </div>
+          </Step>
+        ))}
+        <Step progress={progress} at={0.72} from={6}>
+          <div className="flex items-center gap-2 pt-1 text-[0.8rem] text-primary">
+            <Check /> Matched to order #1042
+          </div>
+        </Step>
+      </dl>
+    </div>
+  )
+}
+
+/* ---------- Chatbots: a customer orders through LINE ---------- */
+
+const chat = [
+  { bot: false, text: "Is the indoor cat food 2kg in stock?" },
+  { bot: true, text: "Yes, 890 THB, 14 in stock. Want me to add it?" },
+  { bot: false, text: "2 bags please" },
+  { bot: true, text: "Order #1043 created. Here's your payment link." },
+]
+
+const ChatDemo: Demo = ({ progress }) => (
+  <div className="space-y-2.5">
+    {chat.map((m, i) => (
+      <Step
+        key={m.text}
+        progress={progress}
+        at={0.1 + i * 0.17}
+        className={m.bot ? "flex justify-start" : "flex justify-end"}
+      >
+        <p
+          className={`max-w-[80%] px-3.5 py-2 text-[0.875rem] leading-snug rounded-2xl ${
+            m.bot
+              ? "rounded-bl-sm bg-secondary text-foreground"
+              : "rounded-br-sm bg-primary text-primary-foreground"
+          }`}
+        >
+          {m.text}
+        </p>
+      </Step>
+    ))}
+  </div>
+)
+
+const services: { title: string; description: string; tools: string[]; Demo: Demo; caption: string }[] = [
   {
     title: "Automation",
     description:
       "Connect the tools you already use so orders, payments, stock and reports move on their own instead of by copy-paste.",
     tools: ["Make", "Google Apps Script", "Webhooks", "Scheduled jobs", "REST APIs"],
+    Demo: AutomationDemo,
+    caption: "One order, three systems, no copy-paste",
   },
   {
     title: "AI Integration",
     description:
       "Put AI where the manual work is: reading payment slips, parsing chat messages, matching products and summarising data.",
     tools: ["LLM APIs", "OCR", "Prompt design", "Structured output"],
+    Demo: AIDemo,
+    caption: "A payment slip read and matched to its order",
   },
   {
     title: "Chatbots",
     description:
       "LINE, Telegram and Discord bots that take orders, answer customers and alert your team the moment something needs a human.",
     tools: ["LINE Messaging API", "LINE LIFF", "Telegram Bot API", "Discord"],
+    Demo: ChatDemo,
+    caption: "A customer orders without leaving LINE",
   },
 ]
 
-// Cursor-following spotlight: position goes into CSS vars, no re-render
-function trackSpotlight(e: MouseEvent<HTMLDivElement>) {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
-}
-
-function ServiceCard({
+function ServiceRow({
   service,
-  index,
   isInView,
+  index,
   reduceMotion,
 }: {
   service: (typeof services)[number]
-  index: number
   isInView: boolean
+  index: number
   reduceMotion: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  // 0 when the card enters at the bottom of the viewport, 1 when it leaves at the top
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
-  const builtState = useMotionValue(0.5)
+  // 0 as the demo enters the bottom of the screen, 1 once it reaches the middle: the demo plays as you scroll
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "center 0.5"] })
+  const built = useMotionValue(1)
+  const { Demo } = service
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, ease, delay: 0.3 + index * 0.12 }}
-      whileHover={reduceMotion ? undefined : { y: -6 }}
-      onMouseMove={trackSpotlight}
-      className="group relative overflow-hidden rounded-lg border border-border bg-background/40 backdrop-blur-sm transition-colors duration-500 hover:border-[#A855F7]/50"
+      transition={{ duration: 0.7, ease, delay: 0.2 + index * 0.1 }}
+      className="group grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 py-12 md:py-16 border-b border-border"
     >
-      {/* Spotlight */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{
-          background:
-            "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(168,85,247,0.16), transparent 70%)",
-        }}
-      />
-
-      {/* 3D scene slot, scrubbed by scroll (static built state for reduced motion) */}
-      <div className="relative h-48 md:h-52 border-b border-border">
-        <CardView
-          index={index}
-          progress={reduceMotion ? builtState : scrollYProgress}
-          className="absolute inset-0"
-        />
-        <span className="absolute top-4 right-5 text-[0.75rem] text-muted-foreground tracking-wider">
-          0{index + 1}
-        </span>
-      </div>
-
-      <div className="relative p-8">
-        <h3 className="font-heading text-xl md:text-2xl font-semibold text-foreground mb-4 group-hover:text-[#A855F7] transition-colors duration-400">
+      <div className="md:col-span-5">
+        <h3 className="font-heading text-2xl md:text-3xl font-semibold text-foreground group-hover:text-primary transition-colors duration-400">
           {service.title}
         </h3>
-        <p className="text-[0.925rem] text-muted-foreground leading-relaxed mb-6">
+        <p className="mt-4 text-[0.975rem] text-muted-foreground leading-relaxed max-w-[42ch]">
           {service.description}
         </p>
-        <div className="flex flex-wrap gap-2">
-          {service.tools.map((tool) => (
-            <span
-              key={tool}
-              className="text-[0.75rem] text-muted-foreground px-2.5 py-1 border border-border rounded-sm"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
+        <p className="mt-6 text-[0.8rem] text-muted-foreground">
+          {service.tools.join("  ·  ")}
+        </p>
       </div>
-    </motion.div>
+
+      <figure ref={ref} className="md:col-span-6 md:col-start-7">
+        <div className="rounded-lg border border-border bg-card p-5 sm:p-8">
+          <Demo progress={reduceMotion ? built : scrollYProgress} />
+        </div>
+        <figcaption className="mt-3 text-[0.75rem] text-muted-foreground">{service.caption}</figcaption>
+      </figure>
+    </motion.article>
   )
 }
 
 export function ServicesRedesign() {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-120px" })
-  const isOnScreen = useInView(ref, { margin: "100px" })
   const reduceMotion = useReducedMotion() ?? false
 
   return (
-    <section id="services" ref={ref} className="relative py-28 md:py-40 px-6 md:px-10">
+    <section id="services" ref={ref} className="py-28 md:py-40 px-6 md:px-10">
       <div className="max-w-[1200px] mx-auto">
         {/* Section marker */}
         <motion.div
@@ -123,52 +259,25 @@ export function ServicesRedesign() {
           transition={{ duration: 0.6, ease }}
           className="flex items-center gap-4 mb-16 md:mb-24"
         >
-          <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">
-            02
-          </span>
+          <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">02</span>
           <div className="separator flex-1" />
-          <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">
-            Services
-          </span>
+          <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">Services</span>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, ease, delay: 0.1 }}
-            className="md:col-span-7 text-title font-heading font-semibold text-foreground max-w-xl"
-          >
-            Automation, AI and bots that take work off your plate.
-          </motion.h2>
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease, delay: 0.1 }}
+          className="text-title font-heading font-semibold text-foreground mb-16 max-w-xl"
+        >
+          Automation, AI and bots that take work off your plate.
+        </motion.h2>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 1.2, ease, delay: 0.2 }}
-            className="md:col-span-5 h-[260px] md:h-[340px]"
-            aria-hidden="true"
-          >
-            <ServicesNetwork active={isOnScreen} animate={!reduceMotion} />
-          </motion.div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="border-t border-border">
           {services.map((s, i) => (
-            <ServiceCard key={s.title} service={s} index={i} isInView={isInView} reduceMotion={reduceMotion} />
+            <ServiceRow key={s.title} service={s} index={i} isInView={isInView} reduceMotion={reduceMotion} />
           ))}
         </div>
-      </div>
-
-      {/* Shared canvas that draws every card's scene into its slot */}
-      {/* Viewport-sized and fixed: the framebuffer stays screen-sized however tall the section is.
-          Hidden off-screen so the last drawn frame never lingers over other sections. */}
-      <div
-        className="pointer-events-none fixed inset-0 z-10"
-        style={{ visibility: isOnScreen ? "visible" : "hidden" }}
-        aria-hidden="true"
-      >
-        <CardsStage active={isOnScreen} />
       </div>
     </section>
   )
