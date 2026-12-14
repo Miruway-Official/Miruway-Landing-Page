@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
+import { MiruCameo } from "@/components/redesign/miru-cameo"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -51,8 +52,16 @@ export function ContactRedesign() {
             </motion.p>
           </div>
 
-          {/* Right: Contact form */}
-          <div className="md:col-span-5 md:col-start-8">
+          {/* Right: Contact form, Miru pointing at it from the gutter */}
+          <div className="relative md:col-span-5 md:col-start-8">
+            <MiruCameo
+              id="contact"
+              src="/miru/pose-point.webp"
+              width={307}
+              height={420}
+              from="left"
+              className="hidden lg:block -left-[150px] top-6 w-[124px]"
+            />
             <motion.form
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}

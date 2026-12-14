@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion"
 import { useRef, type ReactNode } from "react"
+import { MiruCameo } from "@/components/redesign/miru-cameo"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -264,14 +265,25 @@ export function ServicesRedesign() {
           <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">Services</span>
         </motion.div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease, delay: 0.1 }}
-          className="text-title font-heading font-semibold text-foreground mb-16 max-w-xl"
-        >
-          Automation, AI and bots that take work off your plate.
-        </motion.h2>
+        <div className="relative">
+          <motion.h2
+            initial={{ opacity: 0, y: 40 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, ease, delay: 0.1 }}
+            className="text-title font-heading font-semibold text-foreground mb-16 max-w-xl"
+          >
+            Automation, AI and bots that take work off your plate.
+          </motion.h2>
+          {/* Miru pondering, feet on the list's top rule */}
+          <MiruCameo
+            id="services"
+            src="/miru/pose-thinking.webp"
+            width={279}
+            height={420}
+            from="right"
+            className="hidden md:block right-4 -bottom-16 w-[120px] lg:right-12 lg:w-[150px]"
+          />
+        </div>
 
         <div className="border-t border-border">
           {services.map((s, i) => (

@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
+import { MiruCameo } from "@/components/redesign/miru-cameo"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -158,50 +159,59 @@ export function OpenSourceRedesign() {
           </div>
         </div>
 
-        {/* Repo grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
-          {repos.map((repo, i) => (
-            <motion.a
-              key={repo.href}
-              href={repo.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, ease, delay: 0.25 + i * 0.07 }}
-              className="group bg-background p-8 flex flex-col gap-4 transition-colors duration-300 hover:bg-foreground/[0.03]"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <h3 className="text-[0.975rem] font-medium text-foreground group-hover:text-primary transition-colors duration-300 break-words">
-                  {repo.name}
-                </h3>
-                <span
-                  aria-hidden="true"
-                  className="text-muted-foreground shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                >
-                  ↗
-                </span>
-              </div>
-
-              <p className="text-[0.875rem] text-muted-foreground leading-relaxed flex-1">
-                {repo.description}
-              </p>
-
-              <div className="flex items-center gap-4 pt-2 text-[0.75rem] text-muted-foreground">
-                <span className="flex items-center gap-2">
+        {/* Repo grid, with Miru sitting on its top edge */}
+        <div className="relative">
+          <MiruCameo
+            id="open-source"
+            src="/miru/pose-laptop.webp"
+            width={297}
+            height={420}
+            className="z-10 right-4 bottom-[calc(100%-14px)] w-[96px] md:right-10 md:w-[130px]"
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+            {repos.map((repo, i) => (
+              <motion.a
+                key={repo.href}
+                href={repo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, ease, delay: 0.25 + i * 0.07 }}
+                className="group bg-background p-8 flex flex-col gap-4 transition-colors duration-300 hover:bg-foreground/[0.03]"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="text-[0.975rem] font-medium text-foreground group-hover:text-primary transition-colors duration-300 break-words">
+                    {repo.name}
+                  </h3>
                   <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: repo.languageColor }}
-                  />
-                  {repo.language}
-                </span>
-                <span className="text-border">/</span>
-                <span className="tracking-wider uppercase">
-                  {ACCOUNTS[repo.account].label}
-                </span>
-              </div>
-            </motion.a>
-          ))}
+                    aria-hidden="true"
+                    className="text-muted-foreground shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  >
+                    ↗
+                  </span>
+                </div>
+  
+                <p className="text-[0.875rem] text-muted-foreground leading-relaxed flex-1">
+                  {repo.description}
+                </p>
+  
+                <div className="flex items-center gap-4 pt-2 text-[0.75rem] text-muted-foreground">
+                  <span className="flex items-center gap-2">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: repo.languageColor }}
+                    />
+                    {repo.language}
+                  </span>
+                  <span className="text-border">/</span>
+                  <span className="tracking-wider uppercase">
+                    {ACCOUNTS[repo.account].label}
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
