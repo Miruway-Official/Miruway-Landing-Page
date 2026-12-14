@@ -34,23 +34,36 @@ const LINES: Record<SectionId, string> = {
 
 const DISMISS_KEY = "miru-dismissed"
 
+// sessionStorage throws when the browser blocks site data; a decorative mascot must not take the page down
+function readDismissed(): boolean {
+  if (typeof window === "undefined") return false
+  try {
+    return sessionStorage.getItem(DISMISS_KEY) === "1"
+  } catch {
+    return false
+  }
+}
+
 /** Miru in the bottom-right corner: changes expression per section, says a line when clicked. */
 export function MiruCompanion() {
   const reduceMotion = useReducedMotion() ?? false
   const cameoActive = useCameoActive()
   const [heroGone, setHeroGone] = useState(false)
+  const [footerInView, setFooterInView] = useState(false)
   const [section, setSection] = useState<SectionId>("about")
   const [typing, setTyping] = useState(false)
   // Read lazily: on the server and on first paint Miru is hidden anyway (hero in view).
-  const [dismissed, setDismissed] = useState(
-    () => typeof window !== "undefined" && sessionStorage.getItem(DISMISS_KEY) === "1",
-  )
+  const [dismissed, setDismissed] = useState(() => readDismissed())
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const hero = document.getElementById("hero")
     const heroObserver = new IntersectionObserver(([entry]) => setHeroGone(!entry.isIntersecting))
     if (hero) heroObserver.observe(hero)
+    // the footer's links sit in Miru's corner, so she leaves when it scrolls in
+    const footer = document.querySelector("footer")
+    const footerObserver = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting))
+    if (footer) footerObserver.observe(footer)
 
     // the section crossing the middle of the viewport is the current one
     const sectionObserver = new IntersectionObserver(
@@ -75,18 +88,23 @@ export function MiruCompanion() {
 
     return () => {
       heroObserver.disconnect()
+      footerObserver.disconnect()
       sectionObserver.disconnect()
       document.removeEventListener("focusin", onFocusIn)
       document.removeEventListener("focusout", onFocusOut)
     }
   }, [])
 
-  const visible = heroGone && !cameoActive && !typing && !dismissed
+  const visible = heroGone && !footerInView && !cameoActive && !typing && !dismissed
   const art = ART[ART_FOR[section]]
   const spring = reduceMotion ? { duration: 0 } : { type: "spring" as const, stiffness: 260, damping: 20 }
 
   const dismiss = () => {
-    sessionStorage.setItem(DISMISS_KEY, "1")
+    try {
+      sessionStorage.setItem(DISMISS_KEY, "1")
+    } catch {
+      // storage blocked: the dismissal still holds until the page is reloaded
+    }
     setDismissed(true)
   }
 
