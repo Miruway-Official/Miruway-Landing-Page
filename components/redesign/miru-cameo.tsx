@@ -39,7 +39,7 @@ export function MiruCameo({ id, src, width, height, className, from = "bottom" }
       transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 18, mass: 0.8 }}
       className={cn("pointer-events-none absolute select-none", className)}
     >
-      <Image src={src} width={width} height={height} alt="" draggable={false} className="h-auto w-full" />
+      <Image src={src} width={width} height={height} sizes="150px" alt="" draggable={false} className="h-auto w-full" />
     </motion.div>
   )
 }
