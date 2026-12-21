@@ -23,6 +23,7 @@ services:
       - PORT=6095
       - API_URL_AUTH=${API_URL_AUTH}
       - FRONTEND_URL=${FRONTEND_URL}
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
     restart: unless-stopped
     deploy:
       resources:
