@@ -93,7 +93,7 @@ export function ContactRedesign() {
             >
               Have a project in mind?
               <br />
-              <span className="text-gradient">Let's make it real.</span>
+              <span className="text-gradient">Let&apos;s make it real.</span>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -101,7 +101,7 @@ export function ContactRedesign() {
               transition={{ duration: 0.7, ease, delay: 0.2 }}
               className="mt-6 text-body-lg text-muted-foreground max-w-sm"
             >
-              I'm always interested in hearing about new projects and opportunities.
+              I&apos;m always interested in hearing about new projects and opportunities.
             </motion.p>
           </div>
 
