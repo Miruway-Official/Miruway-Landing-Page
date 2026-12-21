@@ -2,6 +2,8 @@ const nextConfig = {
 
   // Image optimization — explicit allowlist only (no wildcards)
   images: {
+    // Workers has no built-in optimizer; serve files as-is (public/ is already sized webp).
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -75,3 +77,6 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

@@ -99,3 +99,8 @@ next-env.d.ts
 .temp
 .tmp
 next-env.d.ts
+
+# Cloudflare / OpenNext
+.open-next
+.wrangler
+.dev.vars*
