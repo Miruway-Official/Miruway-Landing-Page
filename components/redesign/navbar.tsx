@@ -51,7 +51,7 @@ export function NavbarRedesign() {
           ))}
         </div>
 
-        <div className="flex items-center gap-1 text-[0.825rem]">
+        {/*<div className="flex items-center gap-1 text-[0.825rem]">
           <Link
             href="/login"
             className="font-medium text-muted-foreground hover:text-foreground transition-colors duration-300 px-3 py-1.5"
@@ -65,7 +65,7 @@ export function NavbarRedesign() {
           >
             Sign up
           </Link>
-        </div>
+        </div>*/}
       </div>
     </motion.nav>
   )

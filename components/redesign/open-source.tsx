@@ -56,32 +56,32 @@ const repos: Repo[] = [
     href: "https://github.com/NesJaaTH/ai-configs",
     account: "personal",
   },
-  {
-    name: "interview-question-009",
-    description:
-      "Single-page comment app. Go + Fiber v3 + GORM on the back, Vue 3 + Pinia on the front.",
-    language: "Go",
-    languageColor: "#00ADD8",
-    href: "https://github.com/NesJaaTH/interview-question-009",
-    account: "personal",
-  },
-  {
-    name: "SphereMorphButton",
-    description:
-      "Experimental morphing sphere button component built with React and TypeScript.",
-    language: "TypeScript",
-    languageColor: "#3178C6",
-    href: "https://github.com/NesJaaTH/SphereMorphButton",
-    account: "personal",
-  },
-  {
-    name: "TaskManager",
-    description: "Task management service written in C#.",
-    language: "C#",
-    languageColor: "#512BD4",
-    href: "https://github.com/NesJaaTH/TaskManager",
-    account: "personal",
-  },
+  // {
+  //   name: "interview-question-009",
+  //   description:
+  //     "Single-page comment app. Go + Fiber v3 + GORM on the back, Vue 3 + Pinia on the front.",
+  //   language: "Go",
+  //   languageColor: "#00ADD8",
+  //   href: "https://github.com/NesJaaTH/interview-question-009",
+  //   account: "personal",
+  // },
+  // {
+  //   name: "SphereMorphButton",
+  //   description:
+  //     "Experimental morphing sphere button component built with React and TypeScript.",
+  //   language: "TypeScript",
+  //   languageColor: "#3178C6",
+  //   href: "https://github.com/NesJaaTH/SphereMorphButton",
+  //   account: "personal",
+  // },
+  // {
+  //   name: "TaskManager",
+  //   description: "Task management service written in C#.",
+  //   language: "C#",
+  //   languageColor: "#512BD4",
+  //   href: "https://github.com/NesJaaTH/TaskManager",
+  //   account: "personal",
+  // },
 ]
 
 export function OpenSourceRedesign() {
@@ -191,11 +191,11 @@ export function OpenSourceRedesign() {
                     ↗
                   </span>
                 </div>
-  
+
                 <p className="text-[0.875rem] text-muted-foreground leading-relaxed flex-1">
                   {repo.description}
                 </p>
-  
+
                 <div className="flex items-center gap-4 pt-2 text-[0.75rem] text-muted-foreground">
                   <span className="flex items-center gap-2">
                     <span
