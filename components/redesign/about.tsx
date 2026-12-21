@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
 import CountUp from "@/components/CountUp"
+import { MiruCameo } from "@/components/redesign/miru-cameo"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -39,8 +40,15 @@ export function AboutRedesign() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, ease }}
-          className="flex items-center gap-4 mb-16 md:mb-24"
+          className="relative flex items-center gap-4 mb-16 md:mb-24"
         >
+          <MiruCameo
+            id="about"
+            src="/miru/pose-celebrate.webp"
+            width={314}
+            height={420}
+            className="right-20 bottom-[calc(100%-6px)] w-[84px] md:right-28 md:w-[120px]"
+          />
           <span className="text-[0.75rem] text-muted-foreground tracking-wider uppercase">
             01
           </span>
