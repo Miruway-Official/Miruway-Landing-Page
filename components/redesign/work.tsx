@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion"
 import { useRef, useState } from "react"
 import Image from "next/image"
+import { MiruCameo } from "@/components/redesign/miru-cameo"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -46,16 +47,16 @@ const projects: Project[] = [
   },
   {
     id: 2,
-    title: "Oligio Dashboard",
+    title: "WonTech Dashboard",
     category: "Admin Panel",
     description: "Staff and superadmin panel for coupon registration, QR code verification, and redemption tracking across campaign locations.",
-    image: "/work/oligio-dashboard.png",
+    // image: "/work/oligio-dashboard.png",
     tags: ["Next.js", "Supabase", "TypeScript"],
     year: "2026",
   },
   {
     id: 3,
-    title: "Oligio API",
+    title: "Oligio API For Campaign",
     category: "REST API / Backend",
     description: "REST API backend powering the Oligio campaign platform — coupon lifecycle, verification logic, and PostgreSQL persistence.",
     tags: ["Elysia", "Bun", "Drizzle ORM", "Supabase"],
@@ -63,7 +64,7 @@ const projects: Project[] = [
   },
   {
     id: 4,
-    title: "pl Platform",
+    title: "PL Platform",
     category: "Service Platform",
     description: "Full-stack automotive service platform with LINE LIFF frontend and .NET Clean Architecture backend, deployed on Docker + Kubernetes.",
     tags: [".NET", "LINE LIFF", "Kubernetes"],
@@ -77,15 +78,15 @@ const projects: Project[] = [
     tags: ["Next.js 15", "Framer Motion", "Go Fiber"],
     year: "2025",
   },
-  {
-    id: 6,
-    title: "Coup Online",
-    category: "Multiplayer Game",
-    description: "Real-time online multiplayer card game with live game state, player rooms, and competitive gameplay.",
-    tags: ["Next.js 14", "Real-time", "TypeScript"],
-    year: "2024",
-    github: "https://github.com/Miruway-Official/Miruway-Bordgame-Coup",
-  },
+  // {
+  //   id: 6,
+  //   title: "Coup Online",
+  //   category: "Multiplayer Game",
+  //   description: "Real-time online multiplayer card game with live game state, player rooms, and competitive gameplay.",
+  //   tags: ["Next.js 14", "Real-time", "TypeScript"],
+  //   year: "2024",
+  //   github: "https://github.com/Miruway-Official/Miruway-Bordgame-Coup",
+  // },
 ]
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
@@ -212,6 +213,13 @@ export function WorkRedesign() {
 
         {/* Project list */}
         <div className="relative border-t border-border">
+          <MiruCameo
+            id="work"
+            src="/miru/pose-thumbsup.webp"
+            width={291}
+            height={420}
+            className="z-10 hidden md:block right-10 bottom-[calc(100%-6px)] w-[124px]"
+          />
           {projects.map((project, i) => (
             <ProjectRow key={project.id} project={project} index={i} />
           ))}

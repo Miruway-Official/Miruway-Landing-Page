@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
+import { MiruCameo } from "@/components/redesign/miru-cameo"
 
 const ease: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -16,7 +17,14 @@ export function FooterRedesign() {
   const isInView = useInView(ref, { once: true, margin: "-40px" })
 
   return (
-    <footer ref={ref} className="px-6 md:px-10 py-10 border-t border-border">
+    <footer ref={ref} className="relative px-6 md:px-10 py-10 border-t border-border">
+      <MiruCameo
+        id="footer"
+        src="/miru/pose-bow.webp"
+        width={278}
+        height={420}
+        className="right-6 bottom-[calc(100%-4px)] w-[60px] md:right-10 md:w-[76px]"
+      />
       <motion.div
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}

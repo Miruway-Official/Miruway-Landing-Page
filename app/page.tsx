@@ -12,6 +12,7 @@ import { OpenSourceRedesign } from "@/components/redesign/open-source"
 import { CurvedDivider } from "@/components/redesign/curved-divider"
 import { ContactRedesign } from "@/components/redesign/contact"
 import { FooterRedesign } from "@/components/redesign/footer"
+import { MiruCompanion } from "@/components/redesign/miru-companion"
 
 const LightRays = dynamic(() => import("@/components/LightRays"), { ssr: false })
 
@@ -49,6 +50,7 @@ export default function Home() {
           <ContactRedesign />
         </main>
         <FooterRedesign />
+        <MiruCompanion />
       </div>
     </SmoothScrollProvider>
   )
