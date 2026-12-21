@@ -4,7 +4,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 5
 
-// shortcut: in-memory per-IP limit, resets on restart and is per-container; move to Redis if we scale out
+// shortcut: in-memory per-IP limit, per Worker isolate (resets often); use a Cloudflare rate-limit rule if spam shows up
 const hits = new Map<string, number[]>()
 
 function rateLimited(ip: string) {
@@ -48,7 +48,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Message must be 1–3000 characters." }, { status: 400 })
   }
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown"
+  const ip =
+    req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "unknown"
   if (rateLimited(ip)) {
     return NextResponse.json({ error: "Too many messages. Please try again later." }, { status: 429 })
   }
